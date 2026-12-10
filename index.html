@@ -83,7 +83,7 @@
     <a class="brand" href="#inicio"><span class="brand-mark">🌈</span> Lumilandia</a>
     <button class="menu" aria-label="Abrir menú" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
     <nav>
-      <a href="#inicio">Inicio</a><a href="#nosotros">Quiénes somos</a><a href="#aprendizaje">Aprendizaje</a><a href="#valores">Nuestros valores</a><a href="#actividad">Actividad</a>
+      <a href="#inicio">Inicio</a><a href="#nosotros">Quiénes somos</a><a href="#aprendizaje">Aprendizaje</a><a href="#valores">Nuestros valores</a><a href="#actividad">Actividad</a><a href="#juega">Juega y aprende</a>
     </nav>
   </div>
 </header>
@@ -157,6 +157,58 @@
   </section>
 </main>
 
+
+  <section id="juega" style="background:#fff5f0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">¡Aprender también es jugar!</span>
+        <h2>Zona interactiva</h2>
+        <p>Participa en pequeños retos, responde preguntas y descubre lo especial que eres.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="emoji pink">💬</div>
+          <h3>Mi frase del día</h3>
+          <p id="frase" aria-live="polite">¡Soy capaz de aprender cosas nuevas!</p>
+          <button class="btn primary" type="button" id="nuevaFrase" style="border:0;margin-top:16px;cursor:pointer">Dame otra frase</button>
+        </article>
+        <article class="card">
+          <div class="emoji mint">🧠</div>
+          <h3>Pregunta para pensar</h3>
+          <p id="pregunta">¿Qué puedes hacer cuando algo te parece difícil?</p>
+          <div id="respuestas" style="display:grid;gap:8px;margin-top:14px">
+            <button class="quiz-option" type="button" data-correct="false">Rendirme sin intentarlo</button>
+            <button class="quiz-option" type="button" data-correct="true">Intentarlo de nuevo y pedir ayuda</button>
+            <button class="quiz-option" type="button" data-correct="false">Decir que no puedo aprender</button>
+          </div>
+          <p id="resultadoQuiz" aria-live="polite" style="font-weight:800;margin-top:12px"></p>
+        </article>
+        <article class="card">
+          <div class="emoji yellow">⭐</div>
+          <h3>Mi pequeño compromiso</h3>
+          <p>Elige un reto para practicar hoy:</p>
+          <select id="reto" style="width:100%;padding:12px;border:1px solid #e8dfed;border-radius:12px;margin-top:12px;color:#354052;background:#fff">
+            <option value="">Selecciona un reto</option>
+            <option>Voy a compartir mis ideas.</option>
+            <option>Voy a ayudar a alguien.</option>
+            <option>Voy a intentar algo nuevo.</option>
+            <option>Voy a reconocer una cualidad mía.</option>
+          </select>
+          <button class="btn primary" type="button" id="guardarReto" style="border:0;margin-top:12px;cursor:pointer">Elegir mi reto</button>
+          <p id="retoElegido" aria-live="polite" style="font-weight:800;margin-top:10px"></p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <style>
+    .quiz-option{border:1px solid #e8dfed;background:#fff;border-radius:12px;padding:11px;text-align:left;font:inherit;color:#354052;cursor:pointer}
+    .quiz-option:hover{border-color:#7965a8;background:#f8f5ff}
+    .quiz-option:disabled{cursor:default;opacity:.9}
+    .quiz-option.correct{background:#e4f4e9;border-color:#78b58d}
+    .quiz-option.incorrect{background:#fff0ed;border-color:#d98b80}
+    #resultadoQuiz{min-height:25px}
+  </style>
+
 <footer>
   <div class="wrap">
     <div style="font-size:2rem">🌈</div>
@@ -168,6 +220,45 @@
 </footer>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  const frases = [
+    "¡Soy capaz de aprender cosas nuevas!",
+    "Mis ideas son importantes.",
+    "Cada intento me ayuda a mejorar.",
+    "Tengo cualidades que me hacen especial.",
+    "Puedo pedir ayuda y seguir aprendiendo."
+  ];
+  document.getElementById('nuevaFrase').addEventListener('click', () => {
+    const actual = document.getElementById('frase').textContent;
+    let opciones = frases.filter(frase => frase !== actual);
+    document.getElementById('frase').textContent = opciones[Math.floor(Math.random() * opciones.length)];
+  });
+
+  document.querySelectorAll('.quiz-option').forEach(button => {
+    button.addEventListener('click', () => {
+      const buttons = document.querySelectorAll('.quiz-option');
+      buttons.forEach(item => {
+        item.disabled = true;
+        if (item.dataset.correct === 'true') item.classList.add('correct');
+      });
+      const result = document.getElementById('resultadoQuiz');
+      if (button.dataset.correct === 'true') {
+        result.textContent = '¡Muy bien! Perseverar y pedir ayuda también es aprender. 🌟';
+        result.style.color = '#39734f';
+      } else {
+        button.classList.add('incorrect');
+        result.textContent = '¡Buen intento! La respuesta correcta está marcada en verde. 💚';
+        result.style.color = '#9b5b50';
+      }
+    });
+  });
+
+  document.getElementById('guardarReto').addEventListener('click', () => {
+    const reto = document.getElementById('reto').value;
+    const salida = document.getElementById('retoElegido');
+    salida.textContent = reto ? '¡Tu reto de hoy: ' + reto + ' 💪' : 'Primero selecciona un reto.';
+  });
+
   document.querySelectorAll('nav a').forEach(link => link.addEventListener('click', () => document.querySelector('nav').classList.remove('open')));
 </script>
 </body>
